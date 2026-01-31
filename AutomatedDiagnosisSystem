@@ -1,0 +1,156 @@
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
+import java.sql.*; // JDBC for database access
+
+public class AutomatedDiagnosisSystemGUI extends JFrame {
+
+    private JTextArea reportArea;
+    private JButton diagnoseButton;
+    private JLabel diagnosisLabel;
+    private JLabel treatmentLabel;
+
+    public AutomatedDiagnosisSystemGUI() {
+        setTitle("Automated Diagnosis System");
+        setSize(600, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null); // Center the window
+
+        initializeComponents();
+    }
+
+    private void initializeComponents() {
+        getContentPane().setBackground(new Color(230, 240, 255));
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout(10, 10));
+        panel.setBackground(new Color(230, 240, 255));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        reportArea = new JTextArea(8, 40);
+        reportArea.setLineWrap(true);
+        reportArea.setWrapStyleWord(true);
+        reportArea.setFont(new Font("Serif", Font.PLAIN, 16));
+        JScrollPane scrollPane = new JScrollPane(reportArea);
+
+        diagnoseButton = new JButton("Diagnose");
+        diagnoseButton.setFont(new Font("Arial", Font.BOLD, 16));
+        diagnoseButton.setBackground(new Color(100, 149, 237));
+        diagnoseButton.setForeground(Color.WHITE);
+        diagnoseButton.addActionListener(new DiagnoseButtonListener());
+
+        diagnosisLabel = new JLabel("Diagnosis: ");
+        treatmentLabel = new JLabel("Treatment: ");
+        diagnosisLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        treatmentLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        diagnosisLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        treatmentLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        panel.add(new JLabel("Enter Medical Report:"), BorderLayout.NORTH);
+        panel.add(scrollPane, BorderLayout.CENTER);
+        panel.add(diagnoseButton, BorderLayout.SOUTH);
+
+        JPanel resultPanel = new JPanel();
+        resultPanel.setLayout(new GridLayout(2, 1, 10, 10));
+        resultPanel.setBackground(new Color(230, 240, 255));
+        resultPanel.add(diagnosisLabel);
+        resultPanel.add(treatmentLabel);
+
+        add(panel, BorderLayout.NORTH);
+        add(resultPanel, BorderLayout.CENTER);
+    }
+
+    private class DiagnoseButtonListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String report = reportArea.getText().trim();
+            if (report.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Please enter symptoms to diagnose.", "Input Required", JOptionPane.WARNING_MESSAGE);
+            } else {
+                Diagnosis diagnosis = AutomatedDiagnosisSystem.analyzeReport(report);
+                diagnosisLabel.setText("Diagnosis: " + diagnosis.getCondition());
+                treatmentLabel.setText("Treatment: " + diagnosis.getTreatment());
+
+                JOptionPane.showMessageDialog(null,
+                        "Diagnosis: " + diagnosis.getCondition() + "\nTreatment: " + diagnosis.getTreatment(),
+                        "Diagnosis Result",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                JOptionPane.showMessageDialog(null,
+                        "Take care! 💙\n\nIf you need any further help, we are always here for you.\n\nThank you!",
+                        "Health Advisory",
+                        JOptionPane.PLAIN_MESSAGE);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            AutomatedDiagnosisSystemGUI gui = new AutomatedDiagnosisSystemGUI();
+            gui.setVisible(true);
+        });
+    }
+}
+
+// Updated: Database-powered Diagnosis Analyzer Class
+class AutomatedDiagnosisSystem {
+
+    private static final String DB_URL = "jdbc:sqlite:diagnosis.db";
+
+    public static Diagnosis analyzeReport(String report) {
+        report = report.toLowerCase();
+
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             Statement stmt = conn.createStatement()) {
+
+            String query = "SELECT * FROM diagnosis_data";
+            ResultSet rs = stmt.executeQuery(query);
+
+            while (rs.next()) {
+                String keywords = rs.getString("keywords").toLowerCase();
+                String[] keywordList = keywords.split(",");
+
+                boolean match = true;
+                for (String keyword : keywordList) {
+                    if (!report.contains(keyword.trim())) {
+                        match = false;
+                        break;
+                    }
+                }
+
+                if (match) {
+                    String condition = rs.getString("condition");
+                    String treatment = rs.getString("treatment");
+                    return new Diagnosis(condition, treatment);
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return new Diagnosis("Undetermined", "Further evaluation and tests are needed.");
+    }
+}
+
+// Diagnosis Class (unchanged)
+class Diagnosis {
+    private String condition;
+    private String treatment;
+
+    public Diagnosis(String condition, String treatment) {
+        this.condition = condition;
+        this.treatment = treatment;
+    }
+
+    public String getCondition() {
+        return condition;
+    }
+
+    public String getTreatment() {
+        return treatment;
+    }
+}
+
+

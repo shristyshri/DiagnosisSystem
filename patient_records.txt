@@ -1,0 +1,60 @@
+Name: mira
+Age: 20
+Symptoms: fever cough breathing difficulty
+Diagnosis: COVID-19
+Treatment: Isolate, get tested immediately, monitor oxygen levels, and consult a doctor.
+-----
+Name: rohan
+Age: 14
+Symptoms: fever headache
+Diagnosis: Undetermined
+Treatment: Further evaluation and tests are needed to determine the condition.
+-----
+Name: rahul
+Age: 45
+Symptoms: fever cough
+Diagnosis: Influenza (Flu)
+Treatment: Rest, hydration, and consider antiviral medications if within 48 hours of symptom onset.
+-----
+Name: meena
+Age: 50
+Symptoms: chest pain shortness of pain
+Diagnosis: Possible Cardiac Issue
+Treatment: Seek immediate medical attention. Further tests like an ECG or blood tests are recommended.
+-----
+Name: ashvi
+Age: 67
+Symptoms: back pain spine pain
+Diagnosis: Lower Back Pain
+Treatment: Rest, gentle stretching, and avoid heavy lifting. Apply ice or heat as needed.
+-----
+Name: ghgj
+Age: 76
+Symptoms: soar throat troat pain
+Diagnosis: Undetermined
+Treatment: Further evaluation and tests are needed to determine the condition.
+-----
+Name: ghgj
+Age: 76
+Symptoms: soar throat throat pain
+Diagnosis: Common Cold
+Treatment: Drink warm fluids, rest, and take throat lozenges or mild pain relievers.
+-----
+Name: deepshikha
+Age: 45
+Symptoms: fever cough
+Diagnosis: Influenza (Flu)
+Treatment: Rest, hydration, and consider antiviral medications if within 48 hours of symptom onset.
+-----
+Name: Shristy
+Age: 21
+Symptoms: Fever and Cough
+Diagnosis: Influenza (Flu)
+Treatment: Rest, hydration, and consider antiviral medications if within 48 hours of symptom onset.
+-----
+Name: Kinjal
+Age: 21
+Symptoms: Anxiety
+Diagnosis: Undetermined
+Treatment: Further evaluation and tests are needed to determine the condition.
+-----
